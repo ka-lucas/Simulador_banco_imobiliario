@@ -118,18 +118,6 @@ Pontos de design:
    suas propriedades voltam a ficar sem dono.
 5. **Bônus de volta:** +100 ao **cruzar** a casa inicial do tabuleiro.
 
-## 7. Cobertura dos requisitos da vaga
-
-| Requisito | Onde aparece |
-| --- | --- |
-| Python 3 / código limpo | tipagem, dataclasses, separação em camadas |
-| FastAPI + Swagger/OpenAPI | `app/api/`, `/docs` automático |
-| Arquitetura REST | endpoint `GET /jogo/simular` com response model |
-| Programação assíncrona | rota `async`* |
-| Testes unitários e automatizados | `tests/` (pytest, RNG determinístico) |
-| Docker | `Dockerfile` + `docker-compose.yml` |
-| Git / documentação | este `COMMENTS.md` |
-
-\* A simulação em si é CPU-bound e rápida, então a rota é `async` sem I/O
-assíncrono forçado. Numa simulação pesada, o caminho natural seria delegar a um
-threadpool ou a uma fila (ex.: SQS) — fora do escopo deste desafio.
+> Nota sobre `async`: a rota é `async`, mas a simulação em si é CPU-bound e
+> rápida — não há I/O assíncrono forçado. Numa simulação muito pesada, o caminho
+> natural seria delegar o processamento a um threadpool ou a uma fila.
